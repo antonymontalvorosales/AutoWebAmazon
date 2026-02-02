@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     tools {
-        // Asegúrate de que estos nombres coincidan con tu configuración en Jenkins -> Tools
         maven 'Maven' 
         jdk 'Java17'
         allure 'allure-tool'
@@ -17,7 +16,6 @@ pipeline {
 
         stage('Build & Test') {
             steps {
-                // Ejecuta los tests. Si fallan, el pipeline continúa a los reportes
                 bat 'mvn clean test'
             }
         }
@@ -25,7 +23,6 @@ pipeline {
         stage('Allure Report') {
             steps {
                 script {
-                    // Genera el reporte visual a partir de los resultados en target
                     allure includeProperties: false, jdk: '', results: [[path: 'target/allure-results']]
                 }
             }
@@ -34,30 +31,30 @@ pipeline {
 
     post {
         always {
-            // Procesa los XML de JUnit para habilitar las estadísticas en el correo
             junit testResults: '**/target/surefire-reports/*.xml', allowEmptyResults: true
         }
         
         success {
             emailext (
-                subject: "[${env.JOB_NAME}] Build #${env.BUILD_NUMBER} - SUCCESS ✅",
+                subject: "[${env.JOB_NAME}] Build #${env.BUILD_NUMBER} - SUCCESS",
                 to: "antony.montalvo.rosales@gmail.com",
                 mimeType: 'text/html',
+                charset: 'UTF-8',
                 body: """<html>
-                            <body style="font-family: Arial, sans-serif; color: #333;">
-                                <div style="background-color: #28a745; color: white; padding: 10px;">
-                                    <h2>🚀 Build #${env.BUILD_NUMBER} Exitoso</h2>
+                            <body style="font-family: Arial, sans-serif; color: #333; line-height: 1.6;">
+                                <div style="background-color: #28a745; color: white; padding: 15px; border-radius: 5px;">
+                                    <h2 style="margin: 0;">Build #${env.BUILD_NUMBER} Exitoso</h2>
                                 </div>
-                                <p>Hola Antony, la automatización finalizó correctamente.</p>
-                                <p><b>Resumen de Tests:</b></p>
-                                <ul>
-                                    <li><b>Total:</b> \${TEST_COUNTS,var="total"}</li>
-                                    <li><b>Pasados:</b> \${TEST_COUNTS,var="pass"}</li>
-                                    <li><b>Fallados:</b> \${TEST_COUNTS,var="fail"}</li>
+                                <p style="margin-top: 20px;">Hola Antony, la automatizacion de <b>Amazon</b> ha finalizado correctamente.</p>
+                                <p><b>Resumen de Ejecucion:</b></p>
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>✅ <b>Total de Tests:</b> \${TEST_COUNTS,var="total"}</li>
+                                    <li>✅ <b>Pasados:</b> \${TEST_COUNTS,var="pass"}</li>
+                                    <li>❌ <b>Fallados:</b> \${TEST_COUNTS,var="fail"}</li>
                                 </ul>
-                                <hr>
-                                <p>📊 <b>Acceso al Reporte:</b> <a href="${env.BUILD_URL}allure/">Ver Allure Report Interactivo</a></p>
-                                <p>🔗 <b>Detalles del Build:</b> <a href="${env.BUILD_URL}">Abrir en Jenkins</a></p>
+                                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+                                <p>📊 <b>Reporte Visual:</b> <a href="${env.BUILD_URL}allure/" style="color: #007bff; text-decoration: none; font-weight: bold;">Ver Allure Report Interactivo</a></p>
+                                <p>🔗 <b>Consola Jenkins:</b> <a href="${env.BUILD_URL}" style="color: #007bff; text-decoration: none;">Abrir detalles del Build</a></p>
                             </body>
                          </html>"""
             )
@@ -65,23 +62,24 @@ pipeline {
 
         failure {
             emailext (
-                subject: "[${env.JOB_NAME}] Build #${env.BUILD_NUMBER} - FAILED ❌",
+                subject: "[${env.JOB_NAME}] Build #${env.BUILD_NUMBER} - FAILED",
                 to: "antony.montalvo.rosales@gmail.com",
                 mimeType: 'text/html',
+                charset: 'UTF-8',
                 body: """<html>
-                            <body style="font-family: Arial, sans-serif; color: #333;">
-                                <div style="background-color: #dc3545; color: white; padding: 10px;">
-                                    <h2>⚠️ Build #${env.BUILD_NUMBER} Fallido</h2>
+                            <body style="font-family: Arial, sans-serif; color: #333; line-height: 1.6;">
+                                <div style="background-color: #dc3545; color: white; padding: 15px; border-radius: 5px;">
+                                    <h2 style="margin: 0;">Build #${env.BUILD_NUMBER} Fallido</h2>
                                 </div>
-                                <p>Se detectaron errores en la ejecución.</p>
-                                <p><b>Resumen de Tests:</b></p>
-                                <ul>
-                                    <li><b>Fallados:</b> \${TEST_COUNTS,var="fail"}</li>
-                                    <li><b>Total:</b> \${TEST_COUNTS,var="total"}</li>
+                                <p style="margin-top: 20px;">Se detectaron errores en los tests de Amazon.</p>
+                                <p><b>Resumen de Errores:</b></p>
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>❌ <b>Tests Fallados:</b> \${TEST_COUNTS,var="fail"}</li>
+                                    <li>📋 <b>Total Ejecutados:</b> \${TEST_COUNTS,var="total"}</li>
                                 </ul>
-                                <hr>
-                                <p>📸 <b>Ver evidencia:</b> <a href="${env.BUILD_URL}allure/">Revisar capturas en Allure</a></p>
-                                <p>💻 <b>Logs:</b> <a href="${env.BUILD_URL}console">Ver consola de errores</a></p>
+                                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+                                <p>📸 <b>Evidencia en Allure:</b> <a href="${env.BUILD_URL}allure/" style="color: #dc3545; text-decoration: none; font-weight: bold;">Revisar Screenshots de errores</a></p>
+                                <p>💻 <b>Logs:</b> <a href="${env.BUILD_URL}console" style="color: #007bff; text-decoration: none;">Ver log de errores en consola</a></p>
                             </body>
                          </html>"""
             )

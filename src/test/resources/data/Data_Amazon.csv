@@ -1,0 +1,9 @@
+num_caso,region,idioma,zip_code,termino_busqueda,marca,precio_minimo,precio_maximo,criterio_ordenamiento
+1,PE,español - ES,,zapatos,Skechers,100,600,Precio: De más alto a más bajo
+2,PE,español - ES,,zapatos,Nike,50,550,Llegadas más recientes
+3,PE,español - ES,,zapatos,Adidas,80,480,Promedio opinión del cliente
+4,PE,español - ES,,zapatos,Skechers,120,750,Precio: De más bajo a más alto
+5,PE,español - ES,,zapatos,Adidas,60,530,Lo más vendidos
+6,PE,español - ES,,zapatos,Adidas,200,800,Destacados
+7,US,español - ES,10001,zapatos,Skechers,100,700,Precio: De más bajo a más alto
+8,US,español - ES,33101,zapatos,Nike,50,650,Destacados

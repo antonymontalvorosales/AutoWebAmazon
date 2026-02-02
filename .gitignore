@@ -1,0 +1,24 @@
+# Archivos de sistema
+*.log
+*.tmp
+*.swp
+*.DS_Store
+
+# Compilados y binarios
+target/
+bin/
+out/
+
+# Configuración de IDE
+.idea/
+.vscode/
+*.iml
+
+# Dependencias locales
+node_modules/
+.gradle/
+.mvn/
+
+# Reportes de pruebas
+surefire-reports/
+test-output/

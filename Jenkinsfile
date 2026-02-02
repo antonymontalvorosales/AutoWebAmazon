@@ -2,9 +2,10 @@ pipeline {
     agent any
 
     tools {
-        // Asegúrate de que este nombre sea igual al que pusiste en Global Tool Configuration
+        // Estos nombres deben coincidir EXACTAMENTE con lo que pusiste en 'Tools'
         maven 'Maven' 
         jdk 'Java17'
+        allure 'allure-tool' // <--- Agregamos esta línea para habilitar Allure
     }
 
     stages {
@@ -16,7 +17,7 @@ pipeline {
 
         stage('Build & Test') {
             steps {
-                // Usamos el wrapper de Maven para mejor manejo de errores
+                // Ejecuta los tests de Maven
                 bat 'mvn clean test'
             }
         }
@@ -24,6 +25,7 @@ pipeline {
         stage('Allure Report') {
             steps {
                 script {
+                    // Genera el reporte visual
                     allure includeProperties: false, jdk: '', results: [[path: 'target/allure-results']]
                 }
             }
@@ -32,13 +34,12 @@ pipeline {
 
     post {
         always {
-            // Publica los resultados de JUnit primero para que currentBuild se actualice
+            // Publica resultados de JUnit para que las variables passCount/failCount funcionen
             junit testResults: 'target/surefire-reports/*.xml', allowEmptyResults: true
         }
         
         success {
             script {
-                // Definimos variables seguras por si fallan los resultados
                 def totalTests = currentBuild.totalCount ?: 0
                 def passed = currentBuild.passCount ?: 0
                 
@@ -75,7 +76,6 @@ pipeline {
                                     <h2 style="color: #dc3545;">⚠️ Build Fallido</h2>
                                     <p>Hola Antony, se detectaron errores en la ejecución.</p>
                                     <p><b>Tests fallidos:</b> ${failed}</p>
-                                    <p>Por favor, revisa los screenshots adjuntos en el reporte Allure.</p>
                                     <p>👉 <a href="${env.BUILD_URL}console">Ver Logs de la Consola</a></p>
                                 </body>
                              </html>"""

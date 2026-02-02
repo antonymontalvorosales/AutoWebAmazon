@@ -23,7 +23,7 @@ pipeline {
         }
         success {
             emailext (
-                subject: "✅ Jenkins Build Exitoso - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                subject: "✅ Build Exitoso - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: """Hola Antony,<br><br>
                          El build <b>${env.JOB_NAME} #${env.BUILD_NUMBER}</b> fue exitoso.<br>
                          Revisa los reportes en Jenkins.<br><br>
@@ -33,7 +33,7 @@ pipeline {
         }
         failure {
             emailext (
-                subject: "❌ Jenkins Build Fallido - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                subject: "❌ Build Fallido - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: """Hola Antony,<br><br>
                          El build <b>${env.JOB_NAME} #${env.BUILD_NUMBER}</b> falló.<br>
                          Revisa la consola de Jenkins para más detalles.<br><br>

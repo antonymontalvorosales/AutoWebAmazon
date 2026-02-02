@@ -24,21 +24,49 @@ pipeline {
         success {
             emailext (
                 subject: "✅ Build Exitoso - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                body: """Hola Antony,<br><br>
-                         El build <b>${env.JOB_NAME} #${env.BUILD_NUMBER}</b> fue exitoso.<br>
-                         Revisa los reportes en Jenkins.<br><br>
-                         - Jenkins""",
-                to: "antony.montalvo.rosales@gmail.com"
+                body: """<html>
+                          <p>Hola Antony,</p>
+                          <p>El build <b>${env.JOB_NAME} #${env.BUILD_NUMBER}</b> fue exitoso.</p>
+                          <p><b>Resumen de pruebas:</b></p>
+                          <ul>
+                            <li>Total: ${currentBuild.testResultAction.totalCount}</li>
+                            <li>Pasadas: ${currentBuild.testResultAction.passCount}</li>
+                            <li>Fallidas: ${currentBuild.testResultAction.failCount}</li>
+                            <li>Saltadas: ${currentBuild.testResultAction.skipCount}</li>
+                          </ul>
+                          <p><b>Detalles del build:</b></p>
+                          <ul>
+                            <li>Duración: ${currentBuild.durationString}</li>
+                            <li>Resultado: ${currentBuild.currentResult}</li>
+                          </ul>
+                          <p>👉 <a href="${env.BUILD_URL}">Ver consola y reportes en Jenkins</a></p>
+                          <p>👉 <a href="${env.BUILD_URL}allure">Ver reporte Allure</a></p>
+                          <br>
+                          <p>- Jenkins</p>
+                        </html>""",
+                to: "antony.montalvo.rosales@gmail.com",
+                mimeType: 'text/html'
             )
         }
         failure {
             emailext (
                 subject: "❌ Build Fallido - ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                body: """Hola Antony,<br><br>
-                         El build <b>${env.JOB_NAME} #${env.BUILD_NUMBER}</b> falló.<br>
-                         Revisa la consola de Jenkins para más detalles.<br><br>
-                         - Jenkins""",
-                to: "antony.montalvo.rosales@gmail.com"
+                body: """<html>
+                          <p>Hola Antony,</p>
+                          <p>El build <b>${env.JOB_NAME} #${env.BUILD_NUMBER}</b> falló.</p>
+                          <p><b>Resumen de pruebas:</b></p>
+                          <ul>
+                            <li>Total: ${currentBuild.testResultAction.totalCount}</li>
+                            <li>Pasadas: ${currentBuild.testResultAction.passCount}</li>
+                            <li>Fallidas: ${currentBuild.testResultAction.failCount}</li>
+                            <li>Saltadas: ${currentBuild.testResultAction.skipCount}</li>
+                          </ul>
+                          <p>👉 <a href="${env.BUILD_URL}">Ver consola y logs en Jenkins</a></p>
+                          <br>
+                          <p>- Jenkins</p>
+                        </html>""",
+                to: "antony.montalvo.rosales@gmail.com",
+                mimeType: 'text/html'
             )
         }
     }
